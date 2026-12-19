@@ -370,16 +370,13 @@ function closeIntro(){
   }, 800);
 }
 
-window.addEventListener("load", ()=>{
-  if(localStorage.getItem("enzo_intro") === "off"){
-    closeIntro();
-  }else{
-    setTimeout(closeIntro, 3000);
-  }
-});
+if(localStorage.getItem("enzo_intro") === "off"){
+  document.getElementById("intro").style.display = "none";
+}else{
+  setTimeout(closeIntro, 3000);
+}
 
 setTimeout(closeIntro, 6000);
-function changeLanguage(lang){
  currentLanguage=lang;
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
