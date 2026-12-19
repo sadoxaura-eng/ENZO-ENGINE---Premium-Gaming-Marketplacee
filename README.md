@@ -358,22 +358,27 @@ let admin=false;
 const rates={USD:1,EUR:.92,GBP:.79,MAD:10, SAR:3.75,AED:3.67,TRY:32,INR:83,CAD:1.36,AUD:1.5,JPY:150,CNY:7.2};
 const symbols={USD:"$",EUR:"€",GBP:"£",MAD:"DH",SAR:"SAR",AED:"AED",TRY:"₺",INR:"₹",CAD:"C$",AUD:"A$",JPY:"¥",CNY:"¥"};
 
-function save(){
- localStorage.setItem("enzo_products",JSON.stringify(products));
- localStorage.setItem("enzo_cart",JSON.stringify(cart));
-}
-function closeIntro(){document.getElementById("intro").style.opacity="0";setTimeout(()=>document.getElementById("intro").style.display="none",800)}
-window.addEventListener("load", function () {
+function closeIntro(){
   const intro = document.getElementById("intro");
-  if (intro) {
+  if(!intro) return;
+
+  intro.style.opacity = "0";
+  intro.style.pointerEvents = "none";
+
+  setTimeout(()=>{
     intro.style.display = "none";
+  }, 800);
+}
+
+window.addEventListener("load", ()=>{
+  if(localStorage.getItem("enzo_intro") === "off"){
+    closeIntro();
+  }else{
+    setTimeout(closeIntro, 3000);
   }
 });
 
-setTimeout(function () {
-  const intro = document.getElementById("intro");
-  if (intro) intro.style.display = "none";
-}, 5000);
+setTimeout(closeIntro, 6000);
 function changeLanguage(lang){
  currentLanguage=lang;
  document.documentElement.lang=lang;
