@@ -363,8 +363,17 @@ function save(){
  localStorage.setItem("enzo_cart",JSON.stringify(cart));
 }
 function closeIntro(){document.getElementById("intro").style.opacity="0";setTimeout(()=>document.getElementById("intro").style.display="none",800)}
-setTimeout(()=>{if(localStorage.getItem("enzo_intro")!=="off")closeIntro();else document.getElementById("intro").style.display="none"},3000);
+window.addEventListener("load", function () {
+  const intro = document.getElementById("intro");
+  if (intro) {
+    intro.style.display = "none";
+  }
+});
 
+setTimeout(function () {
+  const intro = document.getElementById("intro");
+  if (intro) intro.style.display = "none";
+}, 5000);
 function changeLanguage(lang){
  currentLanguage=lang;
  document.documentElement.lang=lang;
