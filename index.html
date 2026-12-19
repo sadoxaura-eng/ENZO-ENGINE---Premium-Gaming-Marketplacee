@@ -350,30 +350,51 @@ function money(price){
   return symbols[currency]+(price*rates[currency]).toFixed(2);
 }
 
-/* INTRO: safe opening and automatic fallback */
-function closeIntro(){
-  const intro=document.getElementById("intro");
-  if(intro){
-    intro.style.opacity="0";
-    intro.style.pointerEvents="none";
-    setTimeout(()=>{intro.style.display="none"},550);
-  }
-  document.body.style.overflow="auto";
-}
-(function(){
-  const intro=localStorage.getItem("enzo_intro");
-  if(intro==="off"){
-    const el=document.getElementById("intro");
-    if(el)el.style.display="none";
-  }else{
-    setTimeout(closeIntro,2500);
-  }
-})();
+/* INTRO: SAFE AUTO CLOSE */
+function closeIntro() {
+  const intro = document.getElementById("intro");
 
-/* EMERGENCY FAILSAFE: the intro can never remain stuck */
-window.addEventListener("load",closeIntro);
-setTimeout(closeIntro,4000);
-window.addEventListener("error",function(){closeIntro()});
+  if (intro) {
+    intro.style.opacity = "0";
+    intro.style.pointerEvents = "none";
+
+    setTimeout(() => {
+      intro.style.display = "none";
+    }, 550);
+  }
+
+  document.body.style.overflow = "auto";
+}
+
+(function () {
+  function startIntro() {
+    let setting = "on";
+
+    try {
+      setting = localStorage.getItem("enzo_intro") || "on";
+    } catch (e) {}
+
+    const intro = document.getElementById("intro");
+
+    if (setting === "off") {
+      if (intro) intro.style.display = "none";
+      document.body.style.overflow = "auto";
+      return;
+    }
+
+    setTimeout(closeIntro, 2500);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startIntro);
+  } else {
+    startIntro();
+  }
+
+  window.addEventListener("load", closeIntro);
+  setTimeout(closeIntro, 5000);
+  window.addEventListener("error", closeIntro);
+})();
 
 function changeLanguage(lang){
   const t=translations[lang]||translations.en;
